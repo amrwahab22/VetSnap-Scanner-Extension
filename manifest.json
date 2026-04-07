@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "VetSnap Data Matrix Scanner",
+  "version": "0.1.0",
+  "description": "Scan GS1 Data Matrix barcodes to auto-fill VetSnap controlled substance logs",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://*.vetsnap.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.vetsnap.com/portal/a/controlled/counts*"],
+      "js": ["gs1-parser.js", "scanner-capture.js", "drug-profiles.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

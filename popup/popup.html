@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VetSnap Scanner</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>VetSnap Scanner</h1>
+      <span id="status-badge" class="badge badge-inactive">Inactive</span>
+    </header>
+
+    <section id="profiles-section">
+      <h2>Drug Profiles</h2>
+      <div id="profiles-list"></div>
+      <button id="add-profile-btn" class="btn btn-primary">+ Add Profile</button>
+    </section>
+
+    <section id="profile-editor" class="hidden">
+      <h2 id="editor-title">New Profile</h2>
+      <form id="profile-form">
+        <label>
+          Drug Name
+          <input type="text" id="profile-name" required placeholder="e.g., Ketamine">
+        </label>
+        <label>
+          Drug Detector (CSS selector or text)
+          <input type="text" id="profile-detector" placeholder="e.g., .drug-name-header">
+        </label>
+        <fieldset>
+          <legend>Field Mappings (CSS selectors)</legend>
+          <label>
+            Lot / Batch
+            <input type="text" id="map-lot" placeholder="e.g., #lot-number-input">
+          </label>
+          <label>
+            Expiration Date
+            <input type="text" id="map-expiration" placeholder="e.g., #exp-date-input">
+          </label>
+          <label>
+            Serial Number
+            <input type="text" id="map-serial" placeholder="e.g., #serial-input">
+          </label>
+          <label>
+            GTIN / NDC
+            <input type="text" id="map-gtin" placeholder="e.g., #ndc-input">
+          </label>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" id="cancel-edit-btn" class="btn btn-secondary">Cancel</button>
+          <button type="button" id="delete-profile-btn" class="btn btn-danger hidden">Delete</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="test-section">
+      <h2>Test Scan</h2>
+      <textarea id="test-input" rows="3" placeholder="Paste a raw barcode payload here..."></textarea>
+      <button id="test-scan-btn" class="btn btn-secondary">Simulate Scan</button>
+      <pre id="test-output" class="hidden"></pre>
+    </section>
+  </div>
+
+  <script src="../gs1-parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
