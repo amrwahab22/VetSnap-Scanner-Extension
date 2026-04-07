@@ -15,6 +15,18 @@
 
     <section id="profiles-section">
       <h2>Drug Profiles</h2>
+      <div class="btn-row-sm">
+        <button id="export-profiles-btn" class="btn-sm">Export All</button>
+        <button id="import-profiles-btn" class="btn-sm">Import</button>
+      </div>
+      <div id="import-container" class="hidden">
+        <textarea id="import-area" rows="4" placeholder="Paste exported JSON here..."></textarea>
+        <div class="import-actions">
+          <button id="import-confirm-btn" class="btn btn-primary">Import Profiles</button>
+          <button id="import-cancel-btn" class="btn btn-secondary">Cancel</button>
+        </div>
+        <div id="import-status"></div>
+      </div>
       <div id="profiles-list"></div>
       <button id="add-profile-btn" class="btn btn-primary">+ Add Profile</button>
     </section>
@@ -49,6 +61,7 @@
             <input type="text" id="map-gtin" placeholder="e.g., #ndc-input">
           </label>
         </fieldset>
+        <div id="form-error" class="validation-error hidden"></div>
         <div class="btn-row">
           <button type="submit" class="btn btn-primary">Save</button>
           <button type="button" id="cancel-edit-btn" class="btn btn-secondary">Cancel</button>
@@ -57,11 +70,25 @@
       </form>
     </section>
 
+    <section id="scanner-settings">
+      <h2>Scanner Settings</h2>
+      <div class="settings-row">
+        <label>
+          Max Keystroke Gap (ms)
+          <input type="number" id="setting-gap-ms" min="10" max="200" value="50">
+        </label>
+        <label>
+          Min Scan Length
+          <input type="number" id="setting-min-length" min="1" max="100" value="8">
+        </label>
+      </div>
+    </section>
+
     <section id="test-section">
       <h2>Test Scan</h2>
       <textarea id="test-input" rows="3" placeholder="Paste a raw barcode payload here..."></textarea>
       <button id="test-scan-btn" class="btn btn-secondary">Simulate Scan</button>
-      <pre id="test-output" class="hidden"></pre>
+      <div id="test-output" class="parsed-output hidden"></div>
     </section>
   </div>
 

@@ -41,15 +41,40 @@ const DrugProfiles = (() => {
   }
 
   /**
+   * Validate that a profile has at least one non-empty selector in its fieldMap.
+   * @param {DrugProfile} profile
+   * @returns {{ valid: boolean, reason?: string }}
+   */
+  function validate(profile) {
+    if (!profile.name || typeof profile.name !== 'string' || profile.name.trim().length === 0) {
+      return { valid: false, reason: 'Drug name is required.' };
+    }
+    const map = profile.fieldMap || {};
+    const hasSelector = Object.values(map).some((v) => typeof v === 'string' && v.trim().length > 0);
+    if (!hasSelector) {
+      return { valid: false, reason: 'At least one field mapping selector must be filled.' };
+    }
+    return { valid: true };
+  }
+
+  /**
    * Save or update a drug profile.
+   * Validates the profile before saving.
    * @param {string} name
    * @param {DrugProfile} profile
+   * @returns {Promise<{ success: boolean, reason?: string }>}
    */
   async function save(name, profile) {
+    const check = validate(profile);
+    if (!check.valid) {
+      return check;
+    }
     const profiles = await getAll();
     profiles[name] = { ...profile, name };
     return new Promise((resolve) => {
-      chrome.storage.sync.set({ [STORAGE_KEY]: profiles }, resolve);
+      chrome.storage.sync.set({ [STORAGE_KEY]: profiles }, () => {
+        resolve({ success: true });
+      });
     });
   }
 
@@ -89,7 +114,57 @@ const DrugProfiles = (() => {
     return null;
   }
 
-  return { getAll, get, save, remove, detectActiveProfile };
+  /**
+   * Export all profiles as a JSON string.
+   * @returns {Promise<string>} JSON string of all profiles
+   */
+  async function exportAll() {
+    const profiles = await getAll();
+    return JSON.stringify(profiles, null, 2);
+  }
+
+  /**
+   * Import profiles from a JSON string, merging with existing profiles.
+   * Imported profiles overwrite existing ones with the same name.
+   * Each imported profile is validated before merging.
+   * @param {string} json - JSON string of profiles to import
+   * @returns {Promise<{ success: boolean, imported: number, skipped: string[], reason?: string }>}
+   */
+  async function importAll(json) {
+    let incoming;
+    try {
+      incoming = JSON.parse(json);
+    } catch {
+      return { success: false, imported: 0, skipped: [], reason: 'Invalid JSON.' };
+    }
+
+    if (typeof incoming !== 'object' || incoming === null || Array.isArray(incoming)) {
+      return { success: false, imported: 0, skipped: [], reason: 'JSON must be an object keyed by drug name.' };
+    }
+
+    const existing = await getAll();
+    let importedCount = 0;
+    const skipped = [];
+
+    for (const [key, profile] of Object.entries(incoming)) {
+      const candidate = { ...profile, name: profile.name || key };
+      const check = validate(candidate);
+      if (!check.valid) {
+        skipped.push(`${key}: ${check.reason}`);
+        continue;
+      }
+      existing[key] = candidate;
+      importedCount++;
+    }
+
+    return new Promise((resolve) => {
+      chrome.storage.sync.set({ [STORAGE_KEY]: existing }, () => {
+        resolve({ success: true, imported: importedCount, skipped });
+      });
+    });
+  }
+
+  return { getAll, get, save, remove, detectActiveProfile, validate, exportAll, importAll };
 })();
 
 if (typeof module !== 'undefined' && module.exports) {

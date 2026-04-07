@@ -57,6 +57,8 @@ h2 {
 
 section {
   margin-bottom: 16px;
+  transition: opacity 0.2s ease, max-height 0.3s ease;
+  overflow: hidden;
 }
 
 label {
@@ -174,6 +176,40 @@ legend {
   display: none !important;
 }
 
+/* Smooth section transitions via animation */
+.section-enter {
+  animation: sectionFadeIn 0.2s ease forwards;
+}
+
+@keyframes sectionFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Profiles list scrollbar for many profiles */
+#profiles-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+#profiles-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+#profiles-list::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 3px;
+}
+
+#profiles-list::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+  border-radius: 3px;
+}
+
+#profiles-list::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
 pre {
   background: #1f2937;
   color: #a5f3fc;
@@ -188,4 +224,174 @@ pre {
 
 textarea {
   resize: vertical;
+}
+
+/* Import/Export button row */
+.btn-row-sm {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-sm:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+/* Scanner settings */
+#scanner-settings {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+#scanner-settings h2 {
+  margin-bottom: 6px;
+}
+
+.settings-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.settings-row label {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.settings-row input[type="number"] {
+  width: 100%;
+  padding: 5px 8px;
+  margin-top: 2px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  background: #fff;
+}
+
+.settings-row input[type="number"]:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+/* Parsed test output - field/value display */
+.parsed-output {
+  background: #1f2937;
+  color: #e5e7eb;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-top: 8px;
+  transition: border-color 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.parsed-output.scan-success {
+  border-color: #22c55e;
+}
+
+.parsed-output.scan-error {
+  border-color: #ef4444;
+}
+
+.parsed-field {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  border-bottom: 1px solid #374151;
+}
+
+.parsed-field:last-child {
+  border-bottom: none;
+}
+
+.parsed-field .field-label {
+  color: #9ca3af;
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.parsed-field .field-value {
+  color: #a5f3fc;
+  font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+  font-weight: 600;
+}
+
+.parsed-field .field-value.empty {
+  color: #6b7280;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Validation error message */
+.validation-error {
+  color: #ef4444;
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 4px;
+  padding: 4px 8px;
+  background: #fef2f2;
+  border-radius: 4px;
+  border: 1px solid #fecaca;
+}
+
+/* Import textarea */
+#import-area {
+  width: 100%;
+  padding: 6px 8px;
+  margin-top: 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+  background: #fff;
+  resize: vertical;
+}
+
+#import-area:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+.import-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* Status message for import/export */
+.status-msg {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-top: 6px;
+}
+
+.status-msg.success {
+  color: #065f46;
+  background: #d1fae5;
+}
+
+.status-msg.error {
+  color: #991b1b;
+  background: #fef2f2;
 }
